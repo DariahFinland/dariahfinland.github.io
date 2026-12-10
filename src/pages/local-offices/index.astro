@@ -16,7 +16,7 @@ const offices = (await getCollection('localOffices')).sort((a, b) => a.data.name
 
   <main class="section">
     <div class="container">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div class="card-grid">
         {offices.map((office) => (
           <a
             href={`/local-offices/${office.id}`}

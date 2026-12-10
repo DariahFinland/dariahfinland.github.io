@@ -84,7 +84,7 @@ const tools = needsTools
         )}
 
         {tab.listType === 'affiliatedGroups' && (
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="card-grid">
             {affiliatedGroups.map(({ group, Content, expertiseTags, localOffice }) => (
               <div class="card-raised p-5 flex gap-4">
                 {group.data.logo && (
@@ -134,7 +134,7 @@ const tools = needsTools
         )}
 
         {tab.listType === 'tools' && (
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="card-grid">
             {tools.map(({ tool, Content, localOffice, collaborators }) => (
               <div class="card-raised p-5">
                 <p class="font-bold text-headings mb-2">{tool.data.name}</p>

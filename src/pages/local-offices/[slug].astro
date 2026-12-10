@@ -124,7 +124,7 @@ const sectionLabelClass =
       {groupsWithContent.length > 0 && (
         <div>
           <h2 class={sectionLabelClass}>Affiliated Groups</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="card-grid">
             {groupsWithContent.map(({ group, Content }) => (
               <div class="card-raised p-5 flex gap-4">
                 {group.data.logo && (
@@ -147,7 +147,7 @@ const sectionLabelClass =
       {toolsWithContent.length > 0 && (
         <div>
           <h2 class={sectionLabelClass}>Tools</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="card-grid">
             {toolsWithContent.map(({ tool, Content, collaborators }) => (
               <div class="card-raised p-5">
                 <p class="font-bold text-headings mb-2">{tool.data.name}</p>
@@ -208,7 +208,7 @@ const sectionLabelClass =
       {trainingsWithContent.length > 0 && (
         <div>
           <h2 class={sectionLabelClass}>Trainings</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="card-grid">
             {trainingsWithContent.map(({ training, Content }) => (
               <div class="card-raised p-5">
                 {training.data.url ? (

@@ -81,9 +81,9 @@ const sectionLabelClass =
       {posts.length > 0 && (
         <div>
           <h2 class={sectionLabelClass}>News and Blogs</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-5">
             {posts.map((post) => (
-              <a href={`/posts/${post.id}`} class="card-raised block h-full overflow-hidden">
+              <a href={`/posts/${post.id}`} class="card-raised block overflow-hidden">
                 <img
                   class="w-full aspect-[16/10] object-cover"
                   src={post.data.meta?.image ?? '/images/placeholder.png'}
@@ -102,7 +102,7 @@ const sectionLabelClass =
       {trainings.length > 0 && (
         <div>
           <h2 class={sectionLabelClass}>Trainings</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="card-grid">
             {trainings.map(({ training, Content }) => (
               <div class="card-raised p-5">
                 {training.data.url ? (
@@ -122,7 +122,7 @@ const sectionLabelClass =
       {tools.length > 0 && (
         <div>
           <h2 class={sectionLabelClass}>Tools</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="card-grid">
             {tools.map(({ tool, Content }) => (
               <div class="card-raised p-5">
                 <p class="font-bold text-headings mb-2">{tool.data.name}</p>
@@ -145,7 +145,7 @@ const sectionLabelClass =
       {groups.length > 0 && (
         <div>
           <h2 class={sectionLabelClass}>Affiliated Groups</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="card-grid">
             {groups.map(({ group, Content }) => (
               <div class="card-raised p-5 flex gap-4">
                 {group.data.logo && (

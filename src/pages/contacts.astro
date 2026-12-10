@@ -25,7 +25,7 @@ const offices = (await getCollection('localOffices')).sort((a, b) => a.data.name
 
   <main class="section">
     <div class="container">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+    <div class="card-grid">
       {offices.map((office) => (
         <div class="card-raised p-5">
           <p class="font-bold text-headings mb-3">{office.data.name}</p>

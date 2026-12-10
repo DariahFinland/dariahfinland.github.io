@@ -178,6 +178,21 @@
 /* Shared card look -- used anywhere content is presented as a card
    (trainings, tools, affiliated groups, posts, events...) so they read as
    distinct, clickable/scannable objects instead of plain bordered boxes. */
+/* Card grid: two columns, row-by-row order. Each card is only as tall as its
+   own content (not stretched to the tallest card in its row), so shorter cards
+   leave some empty space below them. Use on the wrapper: <div class="card-grid">. */
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .card-raised {
   position: relative;
   background-color: var(--card);
