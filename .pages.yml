@@ -184,7 +184,8 @@ content:
       - name: shareOnSocial
         label: Share on social media
         type: boolean
-        description: "Tick to share this automatically on our social media channels after the site has been updated."
+        default: true
+        description: "If ticked, the post will be shared automatically on our social media channels after the site has been updated."
       - name: socialPostDate
         label: Social media post date
         type: date
@@ -229,7 +230,8 @@ content:
       - name: shareOnSocial
         label: Share on social media
         type: boolean
-        description: "Tick to share this automatically on our social media channels after the site has been updated."
+        default: true
+        description: "If ticked, the post will be shared automatically on our social media channels after the site has been updated."
       - name: socialPostDate
         label: Social media post date
         type: date
