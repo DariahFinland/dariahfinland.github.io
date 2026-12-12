@@ -18,8 +18,6 @@ layout:
     viewAllLink: /events
   - blockType: content
     columns:
-      - size: oneThird
-        richText: '![local offices map](/media/local-offices-map2-1.png)'
       - size: half
         richText: >-
           ## Meet the network
@@ -33,8 +31,9 @@ layout:
 
 
           [Read more](/local-offices)
-  - blockType: content
-    columns:
+
+
+          [offices-map]
       - size: half
         richText: >-
           ## Find expertise and tools
@@ -47,8 +46,9 @@ layout:
 
 
           [Discover resources](/resources)
-      - size: half
-        richText: '![expertise wordcloud](/media/expertise-wordcloud3.png)'
+
+
+          [tag-cloud]
   - blockType: archive
     introRichText: '## News and Blogs'
     populateBy: collection
@@ -62,6 +62,3 @@ meta:
 publishedAt: '2026-08-08T18:28:34.184Z'
 slug: home
 ---
-
-
-

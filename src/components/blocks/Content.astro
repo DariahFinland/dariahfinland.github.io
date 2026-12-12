@@ -1,6 +1,29 @@
 ---
 // src/components/blocks/Content.astro
 import { md } from '../../lib/markdown'
+import TagCloud from '../TagCloud.astro'
+import OfficesMap from '../OfficesMap.astro'
+
+// A paragraph that holds nothing but a link (a "call to action" line such as
+// [Read more](/local-offices)) is shown bold with an arrow, like the event
+// rows, instead of as an underlined text link. Links inside running text are
+// left alone.
+const ARROW_IN =
+  '<svg class="link-icon inline-block flex-shrink-0 align-[-0.15em] ml-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>'
+const ARROW_OUT =
+  '<svg class="link-icon inline-block flex-shrink-0 align-[-0.15em] ml-1" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>'
+const render = (text: string) =>
+  md(text).replace(
+    /<p><a href="([^"]+)">([^<]+)<\/a><\/p>/g,
+    (_m, href: string, label: string) =>
+      `<p><a class="cta-link group" href="${href}">${label}${/^https?:/.test(href) ? ARROW_OUT : ARROW_IN}</a></p>`,
+  )
+
+// A line containing only [tag-cloud] or [offices-map] in a column's text is
+// replaced by that component, so text can sit above and below it. Returns
+// the pieces in order: text, component name, text, ...
+const splitWidgets = (text: string) =>
+  text.split(/^[ \t]*\[(tag-cloud|offices-map)\][ \t]*$/m)
 
 interface Column {
   size: 'oneThird' | 'half' | 'twoThirds' | 'full'
@@ -14,6 +37,10 @@ interface Props {
 
 const { columns = [] } = Astro.props
 
+// Two or more half-width columns become side-by-side panels separated by a
+// thin vertical line (stacked on small screens).
+const panels = columns.length > 1 && columns.every((c) => c.size === 'half')
+
 const colSpan: Record<Column['size'], string> = {
   full: 'col-span-4 lg:col-span-12',
   half: 'col-span-4 md:col-span-2 lg:col-span-6',
@@ -24,10 +51,16 @@ const colSpan: Record<Column['size'], string> = {
 
 <div class="section">
   <div class="container">
-  <div class="grid grid-cols-4 lg:grid-cols-12 gap-y-8 gap-x-16">
-    {columns.map((col) => (
-      <div class={colSpan[col.size]}>
-        {col.richText && <div class="rich-text" set:html={md(col.richText)} />}
+  <div class={`grid grid-cols-4 lg:grid-cols-12 gap-y-8 ${panels ? 'md:gap-x-0' : 'gap-x-16'}`}>
+    {columns.map((col, i) => (
+      <div class={`${colSpan[col.size]} ${panels ? `md:px-10 ${i === 0 ? 'md:pl-0' : 'md:border-l md:border-border'} ${i === columns.length - 1 ? 'md:pr-0' : ''}` : ''}`}>
+        {col.richText && (
+          splitWidgets(col.richText).map((piece, k) =>
+            k % 2 === 1
+              ? piece === 'tag-cloud' ? <TagCloud /> : <OfficesMap />
+              : piece.trim() && <div class="rich-text" set:html={render(piece)} />,
+          )
+        )}
         {col.link?.url && (
           <a class="link" href={col.link.url}>{col.link.label}</a>
         )}
