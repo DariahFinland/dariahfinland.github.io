@@ -10,6 +10,8 @@ meta:
   description: Dear Stranger, you are warmly invited to the DARIAH-FI Christmas
     Workshop on December 19
   image: /media/DARIAH-FI-WORKSHOP-Featured-Image.jpg
+tags:
+  - src/content/tags/research-infrastructure.md
 ---
 Dear Stranger,
 

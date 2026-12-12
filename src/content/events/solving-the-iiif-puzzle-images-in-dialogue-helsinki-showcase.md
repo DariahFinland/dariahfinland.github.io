@@ -9,7 +9,7 @@ cancelled: false
 isOnline: false
 localOffice: src/content/local-offices/national-library.md
 tags:
-  - src/content/tags/computer-vision-and-image-processing.md
-  - src/content/tags/digital-humanities.md
+  - src/content/tags/computer-vision.md
   - src/content/tags/multimodal-data.md
+  - src/content/tags/cultural-heritage.md
 ---

@@ -5,5 +5,7 @@ startDate: 2022-11-16
 endDate: 2022-11-16
 cancelled: false
 isOnline: true
+tags:
+  - src/content/tags/research-infrastructure.md
 ---
 DARIAH-FI Online Workshop.

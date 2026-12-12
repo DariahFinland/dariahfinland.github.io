@@ -11,5 +11,4 @@ isOnline: false
 localOffice: src/content/local-offices/helsinki.md
 tags:
   - src/content/tags/digital-humanities.md
-  - src/content/tags/digital-social-sciences-and-humanities.md
 ---

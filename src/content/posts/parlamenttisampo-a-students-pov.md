@@ -10,8 +10,8 @@ meta:
     at the University…
   image: /media/Eduskunnan-istunto-Palokunnan-talon-juhlasalissa1.jpg
 tags:
-  - src/content/tags/political-science-and-representation.md
-  - src/content/tags/knowledge-graphs-and-semantic-web.md
+  - src/content/tags/semantic-web.md
+  - src/content/tags/political-science.md
 ---
 ### A Word from the Writer
 

@@ -5,8 +5,8 @@ url: >-
 localOffice: src/content/local-offices/tampere.md
 level: Varied levels
 tags:
-  - src/content/tags/open-science-and-infrastructure.md
-  - src/content/tags/information-seeking-and-retrieval.md
+  - src/content/tags/information-retrieval.md
+  - src/content/tags/open-science.md
 ---
 
 The course literature includes types and tasks of digital libraries, both in the non-profit and commercial sectors. Other topics of the course are open science, open data and data archives.

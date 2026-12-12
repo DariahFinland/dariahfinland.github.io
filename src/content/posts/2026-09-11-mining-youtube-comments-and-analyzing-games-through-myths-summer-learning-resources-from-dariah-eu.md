@@ -3,7 +3,7 @@ title: Mining YouTube Comments and Analyzing Games Through Myths – Summer
   Learning Resources from DARIAH-EU
 tags:
   - src/content/tags/natural-language-processing.md
-  - src/content/tags/social-media-analysis.md
+  - src/content/tags/social-media-and-web-data.md
 publishedAt: 2026-09-01
 meta:
   title: Mining YouTube Comments and Analyzing Games Through Myths – Summer

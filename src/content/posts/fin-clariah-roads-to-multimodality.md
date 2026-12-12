@@ -4,8 +4,6 @@ heroImage: /media/IMG_2015-scaled-e1750835325675.jpg
 heroImageAlt: IMG 2015 scaled e1750835325675
 tags:
   - src/content/tags/multimodal-data.md
-  - src/content/tags/digital-social-sciences-and-humanities.md
-  - src/content/tags/fin-clariah-milestone.md
 authors:
   - Inés Matres
   - Venla Poso

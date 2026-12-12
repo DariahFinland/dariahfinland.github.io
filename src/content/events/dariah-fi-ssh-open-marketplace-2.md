@@ -6,7 +6,6 @@ endDate: 2023-04-26
 cancelled: false
 isOnline: false
 tags:
-  - src/content/tags/open-science-and-infrastructure.md
-  - src/content/tags/digital-social-sciences-and-humanities.md
+  - src/content/tags/research-infrastructure.md
 ---
 DARIAH-FI at the SSH Open Marketplace.

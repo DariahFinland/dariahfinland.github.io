@@ -5,9 +5,9 @@ url: >-
 localOffice: src/content/local-offices/tampere.md
 level: Varied levels
 tags:
-  - src/content/tags/generative-ai-and-llms.md
   - src/content/tags/natural-language-processing.md
-  - src/content/tags/applied-machine-learning.md
+  - src/content/tags/generative-ai-and-llms.md
+  - src/content/tags/machine-learning.md
 ---
 
 This course provides a detailed exploration into the practical application, ethical considerations, and open-source landscape of fine-tuning large language models (LLMs) for students with basic programming skills.

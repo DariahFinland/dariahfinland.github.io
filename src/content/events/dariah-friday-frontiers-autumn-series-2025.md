@@ -7,4 +7,6 @@ endDate: 2025-10-03
 endTime: 13:30
 cancelled: false
 isOnline: true
+tags:
+  - src/content/tags/digital-humanities.md
 ---

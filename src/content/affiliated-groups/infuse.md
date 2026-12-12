@@ -3,8 +3,8 @@ name: InfUSE
 logo: /media/tampere_group.png
 externalUrl: https://www.tuni.fi/en/research/infuse
 expertise:
-  - src/content/tags/open-science-and-infrastructure.md
-  - src/content/tags/information-seeking-and-retrieval.md
+  - src/content/tags/information-retrieval.md
+  - src/content/tags/research-infrastructure.md
 contactName: Sanna Kumpulainen
 contactUrl: https://www.tuni.fi/fi/ihmiset/sanna-kumpulainen
 localOffice: src/content/local-offices/tampere.md

@@ -11,7 +11,7 @@ meta:
     about April's big event, the DARIAH-FI Workshop.
   image: /media/DARIAH-FI-WORKSHOP-figure-1.png
 tags:
-  - src/content/tags/open-science-and-infrastructure.md
+  - src/content/tags/research-infrastructure.md
 ---
 ### Introduction
 

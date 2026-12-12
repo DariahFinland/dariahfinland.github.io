@@ -2,12 +2,10 @@
 name: Turku Data Science Group
 externalUrl: https://datascience.utu.fi
 expertise:
-  - src/content/tags/digital-humanities.md
-  - src/content/tags/networks-and-complex-systems.md
-  - src/content/tags/data-science-and-big-data.md
-  - src/content/tags/statistics-and-data-analysis.md
-  - src/content/tags/applied-machine-learning.md
-  - src/content/tags/open-science-and-infrastructure.md
+  - src/content/tags/machine-learning.md
+  - src/content/tags/statistical-methods.md
+  - src/content/tags/network-analysis.md
+  - src/content/tags/open-science.md
 contactName: Leo Lahti
 contactUrl: https://datascience.utu.fi/team/
 localOffice: src/content/local-offices/turku.md

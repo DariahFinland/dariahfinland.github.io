@@ -9,7 +9,8 @@ meta:
   description: We are glad to introduce this month a recently created DARIAH-FI library.
   image: /media/darah-blog-header-4-1.png
 tags:
-  - src/content/tags/open-science-and-infrastructure.md
+  - src/content/tags/research-infrastructure.md
+  - src/content/tags/open-science.md
 ---
 We are glad to introduce this month the recently created DARIAH-FI library
 

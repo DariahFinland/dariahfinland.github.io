@@ -3,9 +3,8 @@ title: FIN-CLARIAH day - Digital cultural heritage... Data or Metadata?
 heroImage: /media/fin-clariah20241122_groupphoto-scaled-e1732736022698.jpg
 heroImageAlt: fin clariah20241122 groupphoto scaled e1732736022698
 tags:
-  - src/content/tags/digital-humanities.md
-  - src/content/tags/open-science-and-infrastructure.md
-  - src/content/tags/fin-clariah-milestone.md
+  - src/content/tags/cultural-heritage.md
+  - src/content/tags/research-infrastructure.md
 publishedAt: 2024-11-27
 meta:
   title: FIN-CLARIAH day - Digital cultural heritage... Data or Metadata? – DARIAH-FI

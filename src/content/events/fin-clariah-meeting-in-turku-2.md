@@ -9,8 +9,8 @@ cancelled: false
 location: University of Turku
 isOnline: false
 tags:
-  - src/content/tags/digital-humanities.md
-  - src/content/tags/open-science-and-infrastructure.md
+  - src/content/tags/cultural-heritage.md
+  - src/content/tags/research-infrastructure.md
 ---
 ***Digital Cultural Heritage –Data or Metadata?***
 

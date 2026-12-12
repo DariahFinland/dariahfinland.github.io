@@ -5,7 +5,7 @@ startTime: 10:00
 endDate: 2026-12-11
 endTime: 11:00
 tags:
-  - src/content/tags/social-media-analysis.md
+  - src/content/tags/social-media-and-web-data.md
 registrationUrl: https://link.webropol.com/s/cscsome
 localOffice: src/content/local-offices/eastern-finland.md
 shareOnSocial: false

@@ -5,6 +5,6 @@ localOffice: src/content/local-offices/kielipankki.md
 level: Bachelor's level
 tags:
   - src/content/tags/corpus-linguistics.md
-  - src/content/tags/statistics-and-data-analysis.md
+  - src/content/tags/statistical-methods.md
 ---
 You will understand what corpora are and how they can be used for solving small questions concerning language use, for example in language teaching and learning, or in translation.

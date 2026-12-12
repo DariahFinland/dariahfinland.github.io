@@ -3,7 +3,6 @@ name: JYUDIG
 externalUrl: https://www.jyu.fi/en/jyudig
 expertise:
   - src/content/tags/digital-humanities.md
-  - src/content/tags/digital-social-sciences-and-humanities.md
 contactName: Marko Hakanen
 contactUrl: https://www.jyu.fi/fi/henkilot/marko-hakanen
 localOffice: src/content/local-offices/jyvaskyla.md

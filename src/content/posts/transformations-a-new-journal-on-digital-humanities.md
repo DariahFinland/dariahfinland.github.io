@@ -11,7 +11,7 @@ meta:
   image: /media/transformations-journal_banner-1.png
 tags:
   - src/content/tags/digital-humanities.md
-  - src/content/tags/open-science-and-infrastructure.md
+  - src/content/tags/research-infrastructure.md
 ---
 *[Transformations: A DARIAH Journal](https://transformations.episciences.org)* is dedicated to providing a trusted, non-commercial platform for documenting various methodological and research activities in arts and humanities, including data gathering and processing, annotation and modeling, analysis and interpretation.
 

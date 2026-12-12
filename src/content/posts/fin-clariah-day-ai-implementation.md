@@ -4,8 +4,6 @@ heroImage: /media/PXL_20240610_090656021-scaled-e1718743427367.jpg
 heroImageAlt: PXL 20240610 090656021 scaled e1718743427367
 tags:
   - src/content/tags/generative-ai-and-llms.md
-  - src/content/tags/digital-social-sciences-and-humanities.md
-  - src/content/tags/fin-clariah-milestone.md
 publishedAt: 2024-06-18
 meta:
   title: FIN-CLARIAH day - Consotium brainstorms AI implementation – DARIAH-FI

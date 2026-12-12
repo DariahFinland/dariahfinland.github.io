@@ -13,8 +13,7 @@ meta:
   image: /media/so-me-network-photo-scaled-e1726571922329.jpg
 slug: calling-researchers-working-on-social-media-data
 tags:
-  - src/content/tags/social-media-analysis.md
-  - src/content/tags/digital-social-sciences-and-humanities.md
+  - src/content/tags/social-media-and-web-data.md
 ---
 
 

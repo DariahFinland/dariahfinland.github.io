@@ -13,7 +13,7 @@ meta:
     the reality of DARIAH-FI's evolution thus far, the good and the bad.
   image: /media/photo_1-scaled-1.jpg
 tags:
-  - src/content/tags/open-science-and-infrastructure.md
+  - src/content/tags/research-infrastructure.md
 ---
 Hi y'all!
 

@@ -5,7 +5,7 @@ startTime: 10:30
 endDate: 2026-12-04
 endTime: 18:00
 tags:
-  - src/content/tags/digital-social-sciences-and-humanities.md
+  - src/content/tags/digital-humanities.md
 registrationUrl: https://elomake.helsinki.fi/lomakkeet/142210/lomake.html
 localOffice: src/content/local-offices/helsinki.md
 shareOnSocial: false

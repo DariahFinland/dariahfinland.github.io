@@ -6,7 +6,6 @@ localOffice: src/content/local-offices/tampere.md
 level: Doctoral level
 tags:
   - src/content/tags/digital-humanities.md
-  - src/content/tags/digital-social-sciences-and-humanities.md
 ---
 
 The course introduces a number of current digital methodologies for different types of Humanities- and Social sciences research, suitable for PhD level research.

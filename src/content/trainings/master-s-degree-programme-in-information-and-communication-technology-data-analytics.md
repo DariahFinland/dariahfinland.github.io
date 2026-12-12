@@ -5,9 +5,9 @@ url: >-
 localOffice: src/content/local-offices/turku.md
 level: Master's level
 tags:
-  - src/content/tags/data-science-and-big-data.md
-  - src/content/tags/applied-machine-learning.md
-  - src/content/tags/statistics-and-data-analysis.md
+  - src/content/tags/machine-learning.md
+  - src/content/tags/statistical-methods.md
+  - src/content/tags/data-science.md
 ---
 
 The Master's Degree Programme in Information and Communication Technology provides versatile and high quality ICT education in selected fields of ICT, with an established reputation in innovative, interdisciplinary, and international education.

@@ -3,9 +3,7 @@ title: "FIN-CLARIAH Roadshow in Vaasa: Some take-outs"
 heroImage: /media/roadshow-vaasa-thumbnail.png
 heroImageAlt: roadshow vaasa thumbnail
 tags:
-  - src/content/tags/digital-social-sciences-and-humanities.md
-  - src/content/tags/open-science-and-infrastructure.md
-  - src/content/tags/fin-clariah-milestone.md
+  - src/content/tags/research-infrastructure.md
 publishedAt: 2025-04-27
 meta:
   title: "FIN-CLARIAH Roadshow in Vaasa: Some take-outs – DARIAH-FI"

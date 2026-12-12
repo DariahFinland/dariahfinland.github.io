@@ -8,8 +8,8 @@ endTime: 12:00
 cancelled: false
 isOnline: true
 tags:
-  - src/content/tags/open-science-and-infrastructure.md
-  - src/content/tags/digital-social-sciences-and-humanities.md
+  - src/content/tags/research-infrastructure.md
+  - src/content/tags/open-science.md
 ---
 **Are you an information specialist (e.g., librarian) with experience in SSH research data management (RDM)? Then this workshop might interest you!**
 

@@ -6,7 +6,7 @@ localOffice: src/content/local-offices/tampere.md
 level: Doctoral level
 tags:
   - src/content/tags/computational-social-science.md
-  - src/content/tags/political-science-and-representation.md
+  - src/content/tags/political-science.md
 ---
 
 The course examines the ongoing computational turn in social, political, and economic sciences.

@@ -3,8 +3,7 @@ title: "Call for talks and posters: HELDIG Summit “Methodological encounters�
 heroImage: /media/minerva.jpg
 heroImageAlt: Minerva building of University of Helsinki
 tags:
-  - src/content/tags/digital-social-sciences-and-humanities.md
-  - src/content/tags/interdisciplinary-research.md
+  - src/content/tags/digital-humanities.md
 authors:
   - Inés Matres
 publishedAt: 2026-10-02

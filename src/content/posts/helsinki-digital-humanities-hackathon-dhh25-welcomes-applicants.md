@@ -16,7 +16,6 @@ meta:
 slug: helsinki-digital-humanities-hackathon-dhh25-welcomes-applicants
 tags:
   - src/content/tags/digital-humanities.md
-  - src/content/tags/interdisciplinary-research.md
 ---
 
 

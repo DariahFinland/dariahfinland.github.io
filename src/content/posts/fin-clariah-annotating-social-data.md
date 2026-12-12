@@ -4,8 +4,6 @@ heroImage: /media/darah-blog-header-2-1.png
 heroImageAlt: darah blog header 2 1
 tags:
   - src/content/tags/computational-social-science.md
-  - src/content/tags/digital-social-sciences-and-humanities.md
-  - src/content/tags/fin-clariah-milestone.md
 authors:
   - Inés Matres
 publishedAt: 2025-12-05

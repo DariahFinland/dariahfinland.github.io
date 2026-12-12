@@ -6,5 +6,7 @@ endDate: 2022-11-10
 cancelled: false
 location: Tampere
 isOnline: false
+tags:
+  - src/content/tags/research-infrastructure.md
 ---
 DARIAH-FI Roadshow in Tampere.

@@ -12,6 +12,8 @@ meta:
     Here is a little summary of what happened, who spoke about what, and what it
     means for the future.
   image: /media/Screenshot-2023-12-15-at-15.16.24.png
+tags:
+  - src/content/tags/research-infrastructure.md
 ---
 Dear Readers,
 

@@ -9,7 +9,7 @@ contacts:
     url: https://researchportal.helsinki.fi/fi/persons/matti-nelimarkka/
 localOffice: src/content/local-offices/helsinki.md
 tags:
-  - src/content/tags/social-media-analysis.md
-  - src/content/tags/data-science-and-big-data.md
+  - src/content/tags/data-science.md
+  - src/content/tags/social-media-and-web-data.md
 ---
 An application for scraping comment-data from Finnish resources with high user traffic.

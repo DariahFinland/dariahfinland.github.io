@@ -2,8 +2,8 @@
 name: Machine Learning Group
 externalUrl: https://cs.uef.fi/ml/
 expertise:
-  - src/content/tags/applied-machine-learning.md
-  - src/content/tags/data-science-and-big-data.md
+  - src/content/tags/machine-learning.md
+  - src/content/tags/data-science.md
 contactName: Pasi Fränti
 contactUrl: https://uefconnect.uef.fi/pasi.franti/
 localOffice: src/content/local-offices/eastern-finland.md

@@ -13,7 +13,7 @@ meta:
   image: /media/BLUE3.png
 slug: the-kickoff-event-of-fin-clariah
 tags:
-  - src/content/tags/open-science-and-infrastructure.md
+  - src/content/tags/research-infrastructure.md
 ---
 
 
