@@ -21,7 +21,7 @@
 import { getCollection, render } from 'astro:content'
 import { md } from '../../lib/markdown'
 import LinkIcon from '../LinkIcon.astro'
-import TagPill from '../TagPill.astro'
+import TagList from '../TagList.astro'
 import { resolveRef, resolveRefs } from '../../lib/references'
 
 interface Tab {
@@ -97,14 +97,6 @@ const tools = needsTools
                     {group.data.name} <LinkIcon external class="ml-1" />
                   </a>
 
-                  {expertiseTags.length > 0 && (
-                    <div class="flex flex-wrap gap-1.5 mt-2 mb-2">
-                      {expertiseTags.map((tag) => (
-                        <TagPill tag={tag} />
-                      ))}
-                    </div>
-                  )}
-
                   <div class="text-sm text-muted-foreground mt-1 mb-2 rich-text">
                     <Content />
                   </div>
@@ -122,10 +114,15 @@ const tools = needsTools
                     </p>
                   )}
 
-                  {localOffice && (
-                    <p class="text-xs text-muted-foreground mt-3 pt-2 border-t border-border">
-                      Local office: <a href={`/local-offices/${localOffice.id}`} class="link">{localOffice.data.name}</a>
-                    </p>
+                  {(localOffice || expertiseTags.length > 0) && (
+                    <div class="mt-4 pt-3 border-t border-border flex flex-col gap-3">
+                      {localOffice && (
+                        <p class="text-xs text-muted-foreground">
+                          Local office: <a href={`/local-offices/${localOffice.id}`} class="link">{localOffice.data.name}</a>
+                        </p>
+                      )}
+                      <TagList refs={group.data.expertise} class={localOffice ? 'pt-3 border-t border-border' : ''} />
+                    </div>
                   )}
                 </div>
               </div>
@@ -177,8 +174,10 @@ const tools = needsTools
                   </p>
                 )}
 
-                {(localOffice || collaborators.length > 0) && (
-                  <p class="text-xs text-muted-foreground pt-2 border-t border-border">
+                {(localOffice || collaborators.length > 0 || (tool.data.tags?.length ?? 0) > 0) && (
+                  <div class="mt-4 pt-3 border-t border-border flex flex-col gap-3">
+                    {(localOffice || collaborators.length > 0) && (
+                  <p class="text-xs text-muted-foreground">
                     {localOffice && (
                       <>Developed by: <a href={`/local-offices/${localOffice.id}`} class="link">{localOffice.data.name}</a></>
                     )}
@@ -194,6 +193,9 @@ const tools = needsTools
                       </>
                     )}
                   </p>
+                    )}
+                    <TagList refs={tool.data.tags} class={localOffice || collaborators.length > 0 ? 'pt-3 border-t border-border' : ''} />
+                  </div>
                 )}
               </div>
             ))}

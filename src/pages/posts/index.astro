@@ -2,19 +2,10 @@
 // src/pages/posts/index.astro
 import { getCollection } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
-import LinkIcon from '../../components/LinkIcon.astro'
-import { resolveRefs } from '../../lib/references'
+import PostCard from '../../components/PostCard.astro'
 
 const posts = (await getCollection('posts')).sort(
   (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
-)
-
-// Resolve each post's category references into titles for the card labels
-const cards = await Promise.all(
-  posts.map(async (post) => {
-    const cats = await resolveRefs('tags', post.data.tags)
-    return { post, categoryTitles: cats.map((c) => c.data.title) }
-  }),
 )
 ---
 
@@ -28,26 +19,9 @@ const cards = await Promise.all(
   <main class="section">
     <div class="container">
       <div class="grid grid-cols-4 sm:grid-cols-8 lg:grid-cols-12 items-start gap-y-5 gap-x-4 lg:gap-y-8 lg:gap-x-8">
-        {cards.map(({ post, categoryTitles }) => (
+        {posts.map((post) => (
           <div class="col-span-4">
-            <a
-              href={`/posts/${post.id}`}
-              class="card-raised block overflow-hidden"
-            >
-              {post.data.meta?.image ? (
-                <img class="w-full aspect-[16/10] object-cover" src={post.data.meta.image} alt="" />
-              ) : (
-                <img
-                  class="w-full aspect-[16/10] object-cover"
-                  src="/images/placeholder.png"
-                  alt=""
-                />
-              )}
-              <div class="p-5">
-                <h3 class="card-title text-lg">{post.data.title} <LinkIcon class="ml-1" /></h3>
-                {post.data.meta?.description && <p class="mt-2 text-sm text-muted-foreground">{post.data.meta.description}</p>}
-              </div>
-            </a>
+            <PostCard post={post} />
           </div>
         ))}
       </div>

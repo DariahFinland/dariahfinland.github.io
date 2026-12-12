@@ -1,0 +1,39 @@
+---
+// src/components/PostCard.astro
+//
+// One news/blog card (image, title, short description, tags at the bottom).
+// The whole card is clickable through the title's stretched link; the tag
+// pills sit above it and link to their own tag pages.
+
+import LinkIcon from './LinkIcon.astro'
+import TagList from './TagList.astro'
+
+interface Props {
+  post: {
+    id: string
+    data: {
+      title: string
+      tags?: string[]
+      meta?: { image?: string; description?: string }
+    }
+  }
+  class?: string
+}
+
+const { post, class: className = '' } = Astro.props
+---
+
+<div class={`card-raised overflow-hidden ${className}`}>
+  <img
+    class="w-full aspect-[16/10] object-cover"
+    src={post.data.meta?.image ?? '/images/placeholder.png'}
+    alt=""
+  />
+  <div class="p-5">
+    <h3 class="text-lg">
+      <a href={`/posts/${post.id}`} class="stretched-link card-title">{post.data.title} <LinkIcon class="ml-1" /></a>
+    </h3>
+    {post.data.meta?.description && <p class="mt-2 text-sm text-muted-foreground">{post.data.meta.description}</p>}
+    <TagList refs={post.data.tags} class="mt-4" />
+  </div>
+</div>

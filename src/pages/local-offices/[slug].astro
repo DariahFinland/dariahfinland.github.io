@@ -137,6 +137,7 @@ const sectionLabelClass =
                     {group.data.name} <LinkIcon external class="ml-1" />
                   </a>
                   <div class="text-sm text-muted-foreground mt-1 rich-text"><Content /></div>
+                  <TagList refs={group.data.expertise} class="mt-4 pt-3 border-t border-border" />
                 </div>
               </div>
             ))}
@@ -188,16 +189,21 @@ const sectionLabelClass =
                   </p>
                 )}
 
-                {collaborators.length > 0 && (
-                  <p class="text-xs text-muted-foreground pt-2 border-t border-border">
-                    In collaboration with:{' '}
-                    {collaborators.map((o, i) => (
-                      <>
-                        <a href={`/local-offices/${o.id}`} class="link">{o.data.name}</a>
-                        {i < collaborators.length - 1 ? ', ' : ''}
-                      </>
-                    ))}
-                  </p>
+                {(collaborators.length > 0 || (tool.data.tags?.length ?? 0) > 0) && (
+                  <div class="mt-4 pt-3 border-t border-border flex flex-col gap-3">
+                    {collaborators.length > 0 && (
+                      <p class="text-xs text-muted-foreground">
+                        In collaboration with:{' '}
+                        {collaborators.map((o, i) => (
+                          <>
+                            <a href={`/local-offices/${o.id}`} class="link">{o.data.name}</a>
+                            {i < collaborators.length - 1 ? ', ' : ''}
+                          </>
+                        ))}
+                      </p>
+                    )}
+                    <TagList refs={tool.data.tags} class={collaborators.length > 0 ? 'pt-3 border-t border-border' : ''} />
+                  </div>
                 )}
               </div>
             ))}
