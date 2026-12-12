@@ -23,12 +23,12 @@ const posts = (await getCollection('posts'))
   .filter((p) => refsInclude(p.data.tags, tag.id))
   .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
 
-// Events: upcoming first (soonest first), then past (most recent first).
+// Events: all upcoming ones are shown (soonest first); past ones (most recent
+// first) are hidden behind "Show N past events".
 const taggedEvents = (await getCollection('events')).filter((e) => refsInclude(e.data.tags, tag.id))
-const events = [
-  ...taggedEvents.filter((e) => !isPastEvent(e.data)).sort((a, b) => a.data.startDate.valueOf() - b.data.startDate.valueOf()),
-  ...taggedEvents.filter((e) => isPastEvent(e.data)).sort((a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf()),
-]
+const upcomingEvents = taggedEvents.filter((e) => !isPastEvent(e.data)).sort((a, b) => a.data.startDate.valueOf() - b.data.startDate.valueOf())
+const pastEvents = taggedEvents.filter((e) => isPastEvent(e.data)).sort((a, b) => b.data.startDate.valueOf() - a.data.startDate.valueOf())
+const events = [...upcomingEvents, ...pastEvents]
 
 const trainings = await Promise.all(
   (await getCollection('trainings'))
@@ -53,6 +53,14 @@ const groups = await Promise.all(
 
 const total = posts.length + events.length + trainings.length + tools.length + groups.length
 
+// Long lists are cut short: items from number LIMIT onwards carry the class
+// "extra" and stay hidden until the reader ticks the (invisible) checkbox by
+// pressing the "Show ... more" label. Plain HTML + CSS, no JavaScript.
+const LIMIT = 4 // trainings, tools, affiliated groups
+const POSTS_LIMIT = 3 // news cards: one row of three
+const extra = (i: number, limit = LIMIT) => (i >= limit ? 'extra' : '')
+const moreLabel = (n: number) => `Show ${n} more`
+
 const sectionLabelClass =
   'inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-headings mb-5 pb-2 border-b-2 border-primary'
 ---
@@ -72,8 +80,19 @@ const sectionLabelClass =
       {events.length > 0 && (
         <div>
           <h2 class={sectionLabelClass}>Events</h2>
-          <div class="flex flex-col gap-5 max-w-[56rem]">
-            {events.map((event) => <EventCard event={event} />)}
+          <div class="expandable max-w-[56rem]">
+            <input type="checkbox" id="more-events" class="expand-toggle sr-only" />
+            <div class="flex flex-col gap-5">
+              {upcomingEvents.length === 0 && <p class="text-muted-foreground">No upcoming events.</p>}
+              {upcomingEvents.map((event) => <EventCard event={event} />)}
+              {pastEvents.map((event) => <div class="extra"><EventCard event={event} /></div>)}
+            </div>
+            {pastEvents.length > 0 && (
+              <label for="more-events" class="expand-label">
+                <span class="when-closed">Show {pastEvents.length} past event{pastEvents.length === 1 ? '' : 's'}</span>
+                <span class="when-open">Hide past events</span>
+              </label>
+            )}
           </div>
         </div>
       )}
@@ -81,9 +100,11 @@ const sectionLabelClass =
       {posts.length > 0 && (
         <div>
           <h2 class={sectionLabelClass}>News and Blogs</h2>
+          <div class="expandable">
+          <input type="checkbox" id="more-posts" class="expand-toggle sr-only" />
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-5">
-            {posts.map((post) => (
-              <a href={`/posts/${post.id}`} class="card-raised block overflow-hidden">
+            {posts.map((post, i) => (
+              <a href={`/posts/${post.id}`} class={`card-raised block overflow-hidden ${extra(i, POSTS_LIMIT)}`}>
                 <img
                   class="w-full aspect-[16/10] object-cover"
                   src={post.data.meta?.image ?? '/images/placeholder.png'}
@@ -96,15 +117,24 @@ const sectionLabelClass =
               </a>
             ))}
           </div>
+          {posts.length > POSTS_LIMIT && (
+            <label for="more-posts" class="expand-label">
+              <span class="when-closed">{moreLabel(posts.length - POSTS_LIMIT)}</span>
+              <span class="when-open">Show less</span>
+            </label>
+          )}
+          </div>
         </div>
       )}
 
       {trainings.length > 0 && (
         <div>
           <h2 class={sectionLabelClass}>Trainings</h2>
+          <div class="expandable">
+          <input type="checkbox" id="more-trainings" class="expand-toggle sr-only" />
           <div class="card-grid">
-            {trainings.map(({ training, Content }) => (
-              <div class="card-raised p-5">
+            {trainings.map(({ training, Content }, i) => (
+              <div class={`card-raised p-5 ${extra(i)}`}>
                 {training.data.url ? (
                   <a href={training.data.url} target="_blank" rel="noreferrer noopener" class="stretched-link card-title">
                     {training.data.title} <LinkIcon external class="ml-1" />
@@ -116,15 +146,24 @@ const sectionLabelClass =
               </div>
             ))}
           </div>
+          {trainings.length > LIMIT && (
+            <label for="more-trainings" class="expand-label">
+              <span class="when-closed">{moreLabel(trainings.length - LIMIT)}</span>
+              <span class="when-open">Show less</span>
+            </label>
+          )}
+          </div>
         </div>
       )}
 
       {tools.length > 0 && (
         <div>
           <h2 class={sectionLabelClass}>Tools</h2>
+          <div class="expandable">
+          <input type="checkbox" id="more-tools" class="expand-toggle sr-only" />
           <div class="card-grid">
-            {tools.map(({ tool, Content }) => (
-              <div class="card-raised p-5">
+            {tools.map(({ tool, Content }, i) => (
+              <div class={`card-raised p-5 ${extra(i)}`}>
                 <p class="font-bold text-headings mb-2">{tool.data.name}</p>
                 {tool.data.accessLinks && tool.data.accessLinks.length > 0 && (
                   <div class="flex flex-wrap gap-x-3 gap-y-1 mb-2">
@@ -139,15 +178,24 @@ const sectionLabelClass =
               </div>
             ))}
           </div>
+          {tools.length > LIMIT && (
+            <label for="more-tools" class="expand-label">
+              <span class="when-closed">{moreLabel(tools.length - LIMIT)}</span>
+              <span class="when-open">Show less</span>
+            </label>
+          )}
+          </div>
         </div>
       )}
 
       {groups.length > 0 && (
         <div>
           <h2 class={sectionLabelClass}>Affiliated Groups</h2>
+          <div class="expandable">
+          <input type="checkbox" id="more-groups" class="expand-toggle sr-only" />
           <div class="card-grid">
-            {groups.map(({ group, Content }) => (
-              <div class="card-raised p-5 flex gap-4">
+            {groups.map(({ group, Content }, i) => (
+              <div class={`card-raised p-5 flex gap-4 ${extra(i)}`}>
                 {group.data.logo && (
                   <div class="w-14 h-14 flex-shrink-0">
                     <img src={group.data.logo} alt="" class="w-full h-full object-contain" />
@@ -162,8 +210,56 @@ const sectionLabelClass =
               </div>
             ))}
           </div>
+          {groups.length > LIMIT && (
+            <label for="more-groups" class="expand-label">
+              <span class="when-closed">{moreLabel(groups.length - LIMIT)}</span>
+              <span class="when-open">Show less</span>
+            </label>
+          )}
+          </div>
         </div>
       )}
     </div>
   </main>
 </BaseLayout>
+
+<style is:global>
+  /* "Show N more" toggles on tag pages: a hidden checkbox + label, no JS. */
+  .expandable > .expand-toggle:not(:checked) ~ * .extra {
+    display: none;
+  }
+  .expand-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    user-select: none;
+  }
+  .expand-label:hover {
+    color: var(--primary-hover);
+  }
+  .expand-label::after {
+    content: '';
+    width: 0.5em;
+    height: 0.5em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-0.15em) rotate(45deg);
+    transition: transform 0.15s ease;
+  }
+  .expand-toggle:checked ~ .expand-label::after {
+    transform: translateY(0.1em) rotate(-135deg);
+  }
+  .expand-toggle:checked ~ .expand-label .when-closed,
+  .expand-toggle:not(:checked) ~ .expand-label .when-open {
+    display: none;
+  }
+  .expand-toggle:focus-visible ~ .expand-label {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
+  }
+</style>
