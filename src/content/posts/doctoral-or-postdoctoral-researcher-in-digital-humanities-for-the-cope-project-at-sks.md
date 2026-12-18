@@ -14,6 +14,19 @@ tags:
   - src/content/tags/natural-language-processing.md
   - src/content/tags/digital-humanities.md
 publishedAt: 2026-12-18
+meta:
+  title: >-
+    Doctoral or postdoctoral researcher in digital humanities for the CoPe
+    project at SKS
+  description: >-
+    The Finnish Literature Society (SKS) invites applications for a doctoral or
+    postdoctoral researcher in the Academy of Finland project Contested
+    compliance – Finnish personal nationalism towards the Russian Empire in the
+    nineteenth century (CoPe). Led by Academy Research Fellow Reetta Eiranen,
+    the project belongs to the Centre of Excellence in Research on Change in
+    Nationalism (NARS). It studies compliance as a political attitude in
+    19th-century Finnish–Russian relations, drawing mainly on correspondence.
+  image: /media/stenius-1863-header.jpg
 shareOnSocial: true
 socialPostDate: 2026-12-18
 relatedPosts: []
