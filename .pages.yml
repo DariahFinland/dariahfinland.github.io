@@ -358,7 +358,7 @@ content:
               - { name: limit, type: number, default: 3 }
               - { name: viewAllLink, type: string, default: '/events' }
       - name: meta
-        label: SEO
+        label: Information for preview
         type: object
         fields:
           - { name: title, type: string }
