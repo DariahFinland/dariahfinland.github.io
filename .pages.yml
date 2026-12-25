@@ -221,7 +221,7 @@ content:
         list: true
       - { name: publishedAt, type: date, required: true }
       - name: meta
-        label: SEO
+        label: Information for preview
         type: object
         fields:
           - { name: title, type: string }
